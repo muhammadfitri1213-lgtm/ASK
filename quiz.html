@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Nombor Perlapanan</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background:linear-gradient(#f7f6f4,#838683,#f7f6f4);
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        header {
+            color: white;
+            padding: 10px 0;
+            background:linear-gradient(#4caf50,#333128);
+        }
+        .container {
+            padding: 20px;
+        }
+        button {
+            background:linear-gradient(#4caf50,#333128);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .quiz-section {
+            margin: 20px auto;
+            max-width: 600px;
+            background: white;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .question {
+            margin: 15px 0;
+            font-size: 18px;
+        }
+        input[type="text"] {
+            width: 80%;
+            padding: 8px;
+            margin: 10px 0;
+            font-size: 16px;
+        }
+        .result {
+            margin: 15px 0;
+            font-size: 18px;
+            color: #4caf50;
+        }
+        header img {
+          width: 40px;
+          height: 40px;
+          border-radius: 15px;
+          margin: 10px;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Sistem Nombor Perlapanan</h1>
+    </header>
+    <div class="container">
+        <p>Selamat datang! Kuiz ini akan membantu anda memahami dan membezakan nombor perlapanan dengan nombor perpuluhan serta menukar antara sistem nombor.</p>
+        <button onclick="startQuiz()">Mulakan Kuiz</button>
+        <div id="quiz" class="quiz-section" style="display: none;">
+            <div id="question" class="question">Soalan akan muncul di sini.</div>
+            <input type="text" id="answer" placeholder="Masukkan jawapan anda di sini">
+            <button onclick="submitAnswer()">Hantar Jawapan</button>
+            <div id="result" class="result"></div>
+        </div>
+        <div class="link">
+            <a href="quiz2.html">
+                <button>Kuiz 2</button>
+            </a>
+            <a href="quiz3.html">
+                <button>Kuiz 3</button>
+            </a>
+            <a href="index.html">
+                <button>Kembali ke Laman Utama</button>
+            </a>
+        </div>
+    </div>
+    <script>
+        const questions = [
+            {
+                question: "Tukar nombor perpuluhan 25 kepada nombor perlapanan.",
+                answer: "31"
+            },
+            {
+                question: "Tukar nombor perlapanan 31 kepada nombor perpuluhan.",
+                answer: "25"
+            },
+            {
+                question: "Tukar nombor perlapanan 7 kepada nombor perduaan.",
+                answer: "111"
+            },
+            {
+                question: "Tukar nombor perduaan 111 kepada nombor perlapanan.",
+                answer: "7"
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        function startQuiz() {
+            document.getElementById('quiz').style.display = 'block';
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            document.getElementById('result').innerText = '';
+            const questionObj = questions[currentQuestionIndex];
+            document.getElementById('question').innerText = questionObj.question;
+        }
+
+        function submitAnswer() {
+            const userAnswer = document.getElementById('answer').value.trim();
+            const correctAnswer = questions[currentQuestionIndex].answer;
+
+            if (userAnswer === correctAnswer) {
+                document.getElementById('result').innerText = 'Betul!';
+                score++;
+            } else {
+                document.getElementById('result').innerText = `Salah! Jawapan yang betul ialah ${correctAnswer}.`;
+            }
+
+            currentQuestionIndex++;
+            document.getElementById('answer').value = '';
+
+            if (currentQuestionIndex < questions.length) {
+                loadQuestion();
+            } else {
+                document.getElementById('quiz').innerHTML = `<h3>Kuiz Tamat!</h3><p>Markah anda: ${score}/${questions.length}</p>`;
+            }
+        }
+    </script>
+</body>
+</html>

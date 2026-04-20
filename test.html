@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kerja Rumah Murid</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+        header {
+            background-color: #4caf50;
+            color: white;
+            padding: 10px 0;
+        }
+        .container {
+            padding: 20px;
+            max-width: 800px;
+            margin: auto;
+        }
+        h2 {
+            color: #2196f3;
+        }
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .gallery-item {
+            width: 200px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+        }
+        .gallery-item p {
+            margin: 0;
+            padding: 10px;
+            background-color: #f4f4f4;
+            font-size: 14px;
+            text-align: left;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+        .modal-content {
+            margin: 5% auto;
+            display: block;
+            width: 80%;
+            max-width: 700px;
+        }
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .close:hover {
+            color: #bbb;
+        }
+        .link {
+            margin-top: 20px;
+        }
+        button {
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background-color: #4caf50;
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            transition: transform 0.3s;
+        }
+        .footer-hidden {
+            transform: translateY(100%);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Kerja Rumah Murid</h1>
+    </header>
+    <div class="container">
+        <h2>Galeri Kerja Rumah</h2>
+        <p>Lihat kerja rumah yang telah disiapkan oleh murid-murid.</p>
+
+        <div class="gallery">
+            <div class="gallery-item" onclick="openModal('image1.jpg')">
+                <img src="path/to/image1.jpg" alt="Kerja Rumah 1">
+                <p>Nama Murid: Ali | Tajuk: Sistem Nombor</p>
+            </div>
+            <div class="gallery-item" onclick="openModal('image2.jpg')">
+                <img src="path/to/image2.jpg" alt="Kerja Rumah 2">
+                <p>Nama Murid: Siti | Tajuk: Pengaturcaraan Asas</p>
+            </div>
+            <div class="gallery-item" onclick="openModal('image3.jpg')">
+                <img src="path/to/image3.jpg" alt="Kerja Rumah 3">
+                <p>Nama Murid: Ahmad | Tajuk: Algoritma</p>
+            </div>
+        </div>
+
+        <div id="myModal" class="modal">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <img class="modal-content" id="modalImage">
+        </div>
+
+        <div class="link">
+            <a href="index.html">
+                <button>Kembali ke Laman Utama</button>
+            </a>
+        </div>
+    </div>
+
+    <footer id="footer">
+        <p>Hak Cipta &copy; 2024 | Laman Kerja Rumah Murid</p>
+        <button onclick="toggleFooter()">Tutup Footer</button>
+    </footer>
+
+    <script>
+        function openModal(imageSrc) {
+            const modal = document.getElementById('myModal');
+            const modalImage = document.getElementById('modalImage');
+            modal.style.display = 'block';
+            modalImage.src = imageSrc;
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('myModal');
+            modal.style.display = 'none';
+        }
+
+        function toggleFooter() {
+            const footer = document.getElementById('footer');
+            if (footer.classList.contains('footer-hidden')) {
+                footer.classList.remove('footer-hidden');
+            } else {
+                footer.classList.add('footer-hidden');
+            }
+        }
+    </script>
+</body>
+</html>

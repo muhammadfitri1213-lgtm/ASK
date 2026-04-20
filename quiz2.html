@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuiz Sistem Nombor - Bahagian 2</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background:linear-gradient(#f7f6f4,#838683,#f7f6f4);
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+        header {
+            background:linear-gradient(#4caf50,#333128);
+            color: white;
+            padding: 10px 0;
+        }
+        .container {
+            padding: 20px;
+            max-width: 800px;
+            margin: auto;
+        }
+        h2 {
+            color: #15334b;
+        }
+        form {
+            margin-top: 20px;
+        }
+        .question {
+            margin: 20px 0;
+            text-align: left;
+        }
+        .question p {
+            font-size: 18px;
+        }
+        .question input {
+            margin-right: 10px;
+        }
+        button {
+            background:linear-gradient(#4caf50,#333128);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .link {
+            margin-top: 20px;
+        }
+
+        .correct {
+            color: green;
+            font-weight: bold;
+        }
+
+        .incorrect {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Kuiz Sistem Nombor - Bahagian 2</h1>
+    </header>
+    <div class="container">
+        <h2>Bahagian 2: Soalan Tambahan</h2>
+        <p>Jawab soalan-soalan berikut untuk menguji kefahaman anda tentang Sistem Nombor.</p>
+        <form id="quizForm">
+            <div class="question">
+                <p>1. Tukarkan nombor perpuluhan <strong>25</strong> kepada nombor perlapanan.</p>
+                <input type="radio" name="q1" value="31"> A. 31<br>
+                <input type="radio" name="q1" value="32"> B. 32<br>
+                <input type="radio" name="q1" value="33"> C. 33<br>
+                <input type="radio" name="q1" value="34"> D. 34
+            </div>
+            <div class="question">
+                <p>2. Tukarkan nombor perlapanan <strong>45</strong> kepada nombor perpuluhan.</p>
+                <input type="radio" name="q2" value="37"> A. 37<br>
+                <input type="radio" name="q2" value="38"> B. 38<br>
+                <input type="radio" name="q2" value="37.5"> C. 37.5<br>
+                <input type="radio" name="q2" value="39"> D. 39
+            </div>
+            <div class="question">
+                <p>3. Tukarkan nombor perlapanan <strong>12</strong> kepada nombor perduaan.</p>
+                <input type="radio" name="q3" value="1100"> A. 1100<br>
+                <input type="radio" name="q3" value="1010"> B. 1010<br>
+                <input type="radio" name="q3" value="1000"> C. 1000<br>
+                <input type="radio" name="q3" value="1110"> D. 1110
+            </div>
+            <div class="question">
+                <p>4. Tukarkan nombor perduaan <strong>1011</strong> kepada nombor perlapanan.</p>
+                <input type="radio" name="q4" value="13"> A. 13<br>
+                <input type="radio" name="q4" value="14"> B. 14<br>
+                <input type="radio" name="q4" value="11"> C. 11<br>
+                <input type="radio" name="q4" value="12"> D. 12
+            </div>
+            <button type="button" onclick="checkAnswers()">Hantar Jawapan</button>
+        </form>
+        <div id="result"></div>
+        <div class="link">
+            <a href="quiz.html">
+                <button>Kembali ke kuiz 1</button>
+            </a>
+            <a href="quiz3.html">
+                <button>kuiz 3</button>
+            </a>
+            <a href="index.html">
+                <button>Kembali ke Laman Utama</button>
+            </a>
+        </div>
+    </div>
+</body>
+<script>
+    function checkAnswers() {
+        const answers = {
+            q1: "31", // Jawapan betul untuk soalan 1
+            q2: "37", // Jawapan betul untuk soalan 2
+            q3: "1010", // Jawapan betul untuk soalan 3
+            q4: "13"  // Jawapan betul untuk soalan 4
+        };
+
+        let score = 0;
+        const form = document.getElementById("quizForm");
+        const resultDiv = document.getElementById("result");
+
+        resultDiv.innerHTML = ""; // Kosongkan hasil sebelumnya
+
+        for (const [key, value] of Object.entries(answers)) {
+            const selected = form.querySelector(`input[name="${key}"]:checked`);
+            if (selected) {
+                if (selected.value === value) {
+                    score++;
+                    resultDiv.innerHTML += `<p class='correct'>Soalan ${key.slice(1)}: Betul!</p>`;
+                } else {
+                    resultDiv.innerHTML += `<p class='incorrect'>Soalan ${key.slice(1)}: Salah! Jawapan betul ialah ${value}.</p>`;
+                }
+            } else {
+                resultDiv.innerHTML += `<p class='incorrect'>Soalan ${key.slice(1)}: Anda tidak menjawab soalan ini.</p>`;
+            }
+        }
+
+        resultDiv.innerHTML += `<p>Markah anda: ${score}/${Object.keys(answers).length}</p>`;
+    }
+</script>
+</html>
